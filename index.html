@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enquiry Assistant</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Works for any business with a website</div>
+    <h1>Enquiry Assistant</h1>
+    <p class="lead">Enter a company website. The assistant reads it, learns the services and facts, and sets itself up as that company's client chat. Every conversation becomes a CRM record, a document checklist and a reply draft waiting for approval.</p>
+  </header>
+
+  <section class="panel setup">
+    <h2>1. Set it up</h2>
+    <form class="inrow" id="siteForm">
+      <input id="site" inputmode="url" autocomplete="url" placeholder="yourcompany.com" aria-label="Company website">
+      <button class="primary" id="build" type="submit">Build from website</button>
+    </form>
+    <div class="chips" id="samples"><span class="note" style="align-self:center">Or try a fictional business:</span></div>
+    <div id="setupMsg" role="status"></div>
+    <div id="learned"></div>
+  </section>
+
+  <nav class="views" role="tablist">
+    <button class="vt on" type="button" role="tab" data-v="chat">2. Try the chat</button>
+    <button class="vt" type="button" role="tab" data-v="manager">Management view</button>
+    <button class="vt" type="button" role="tab" data-v="connect">How it plugs in</button>
+  </nav>
+
+  <div class="view" id="v-chat">
+    <div class="cols">
+      <section class="panel">
+        <div class="head"><h2>Client chat</h2>
+          <div class="lang" role="group" aria-label="Chat language"><button type="button" data-l="en" class="on">English</button><button type="button" data-l="ar" lang="ar">العربية</button></div></div>
+        <div class="phone" id="chat" aria-live="polite"></div>
+        <div class="inrow">
+          <button class="ib" type="button" id="att" aria-label="Attach a document"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg></button>
+          <input type="file" id="file" hidden multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+          <input id="in" dir="auto" placeholder="Type a message…" aria-label="Your message" autocomplete="off">
+          <button class="primary" id="send" type="button">Send</button></div>
+        <div class="head"><p class="note" id="mode"></p><button type="button" id="reset">Start over</button></div>
+      </section>
+      <section class="panel" id="res"></section>
+    </div>
+  </div>
+
+  <div class="view" id="v-manager" hidden>
+    <span class="exlabel">Example week · made-up numbers</span>
+    <div class="kpis">
+      <div class="kpi"><div class="v">46</div><div class="l">New enquiries this week</div></div>
+      <div class="kpi"><div class="v">41%</div><div class="l">Arrived out of office hours</div></div>
+      <div class="kpi"><div class="v">19</div><div class="l">Appointments booked</div></div>
+      <div class="kpi"><div class="v">3</div><div class="l">Follow-ups overdue</div></div>
+    </div>
+    <div class="two">
+      <section class="panel"><h2>Enquiries by service</h2><div class="bars" id="bars"></div></section>
+      <section class="panel"><h2>From enquiry to client</h2>
+        <div class="funnel">
+          <div class="fr"><span class="fb" style="width:100%">46 enquiries</span></div>
+          <div class="fr"><span class="fb" style="width:83%">38 qualified</span></div>
+          <div class="fr"><span class="fb" style="width:41%">19 appointments</span></div>
+          <div class="fr"><span class="fb" style="width:26%">12 quotes</span></div>
+          <div class="fr"><span class="fb" style="width:15%">7 clients</span></div>
+        </div>
+        <p class="note">Shows where enquiries drop off, so the team knows which step to fix.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="view" id="v-connect" hidden>
+    <section class="panel"><h2>How the pieces connect</h2>
+      <div class="flowd">
+        <div class="node"><b>Company website</b><span>Services, facts and contact details are read once</span></div><div class="arr" aria-hidden="true">→</div>
+        <div class="node core"><b>Enquiry Assistant</b><span>Answers from those facts, matches the service, asks the right questions, spots urgency</span></div><div class="arr" aria-hidden="true">→</div>
+        <div class="node"><b>CRM record</b><span>Contact, service, checklist and follow-up</span></div><div class="arr" aria-hidden="true">→</div>
+        <div class="node"><b>Person approves</b><span>The reply draft is checked before it is sent</span></div>
+      </div>
+      <p class="note">This prototype shows the CRM record on screen. Writing to a real CRM, WhatsApp and email is the next step and is not included.</p>
+    </section>
+  </div>
+
+  <footer>Built by Mostafa Radwan. Sample businesses, names and numbers are fictional. Attached files stay on your device; only the file name is shown.</footer>
+</div>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
